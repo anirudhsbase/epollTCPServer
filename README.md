@@ -1,7 +1,11 @@
-TCP Server in C using Edege-Triggered Epoll
+# TCP Server in C using Edge-Triggered Epoll
 
-A simple TCP server written in C using the event driven architecture of the linux epoll library
-Contains server.c and server.h that controls and owns all server and epoll related data
-This includes managing epoll structs, the main epoll event loop, accepting incoming connections, closing existing connections gracefully and reading and writing to the sockets using intrnal buffers
-It interacts with main.c using function callbacks and its API
-main.c is responsible for the application related parts
+A simple event-driven TCP server using the linux `epoll` API.
+> **Work in progress** - This project is incomplete and contains known bugs.
+
+## Overview of the architecture
+
+- **Server and Epoll Core (`server.c`, `server.h`):**
+    - Owns and manages all server and `epoll` states, including `epoll` structs, the main event loop, connection accepting, graceful connection closing, and buffered socket reads and writes.
+- **Application Layer (`main.c`):**
+    - Implements application-specific behavior and interacts with the server through a defined API and function callbacks.
